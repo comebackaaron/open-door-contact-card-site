@@ -1,135 +1,75 @@
 import { useEffect, useState } from "react";
 import type { ChangeEvent, SyntheticEvent } from "react";
 import { toast } from "sonner";
-import { ArrowRight, Clock, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Clock3, Mail, MapPin, Phone, Send } from "lucide-react";
 import { Eyebrow, Reveal, onPrefill } from "./primitives";
 
-const SERVICE_OPTIONS = [
-  "Création de site web",
-  "Refonte / modernisation",
-  "Maintenance & suivi",
-  "Assistance à distance",
-  "Solutions digitales",
-  "Conseil & accompagnement",
-  "Autre demande",
-];
-const EMPTY = { name: "", email: "", phone: "", service: "", message: "" };
-
-const inputCls =
-  "w-full rounded-xl border border-white/10 bg-ink-2 px-4 py-3.5 text-[15px] text-white placeholder:text-white/30 outline-none transition-colors focus:border-royal-pale/60";
-const labelCls = "mb-2 block font-mono text-[10.5px] font-semibold uppercase tracking-[0.2em] text-white/50";
+const SERVICE_OPTIONS = ["Création de site web", "Refonte / modernisation", "Maintenance & suivi", "Assistance informatique", "Outils & automatisations", "Conseil numérique", "Autre demande"];
+const EMPTY = { name:"", email:"", phone:"", service:"", message:"" };
+const inputClass = "w-full rounded-xl border border-white/10 bg-[#0B1320] px-4 py-3.5 text-sm text-white placeholder:text-slate-600 outline-none transition focus:border-cyan-300/50 focus:bg-[#0D1929]";
+const labelClass = "mb-2 block font-mono text-[9px] font-bold uppercase tracking-[.18em] text-slate-500";
 
 export default function Contact(): React.ReactNode {
   const [form, setForm] = useState(EMPTY);
-  const set = (k: keyof typeof EMPTY) => (e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>): void => {
-    setForm((f) => ({ ...f, [k]: e.target.value }));
-  };
+  const set = (key: keyof typeof EMPTY) => (event: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>): void => setForm((current) => ({ ...current, [key]:event.target.value }));
 
-  useEffect(() => {
-    return onPrefill((service) => {
-      setForm((f) => ({ ...f, service }));
-    });
-  }, []);
+  useEffect(() => onPrefill((service) => setForm((current) => ({ ...current, service }))), []);
 
-  const submit = (e: SyntheticEvent<HTMLFormElement>): void => {
-    e.preventDefault();
-    const body = `Nom : ${form.name}\nTéléphone : ${form.phone}\nE-mail : ${form.email}\nPrestation : ${form.service}\n\n${form.message}`;
-    window.location.href = `mailto:aaronhubert443@gmail.com?subject=${encodeURIComponent(`Demande de projet — ${form.name}`)}&body=${encodeURIComponent(body)}`;
-    toast.success("Votre messagerie s'ouvre avec votre demande prête à envoyer.");
+  const submit = (event: SyntheticEvent<HTMLFormElement>): void => {
+    event.preventDefault();
+    const body = "Nom : " + form.name + "\nTéléphone : " + form.phone + "\nE-mail : " + form.email + "\nProjet : " + form.service + "\n\n" + form.message;
+    window.location.href = "mailto:aaronhubert443@gmail.com?subject=" + encodeURIComponent("Demande de projet — " + form.name) + "&body=" + encodeURIComponent(body);
+    toast.success("Votre messagerie s'ouvre avec votre demande préremplie.");
   };
 
   const details = [
-    { icon: Phone, label: "Téléphone", testid: "contact-direct-phone-link", value: "06 68 27 77 76", href: "tel:+33668277776" },
-    { icon: Mail, label: "E-mail", testid: "contact-direct-email-link", value: "aaronhubert443@gmail.com", href: "mailto:aaronhubert443@gmail.com" },
-    { icon: MapPin, label: "Localisation", testid: "contact-location-indicator", value: "Le Havre, Normandie — France entière à distance" },
-    { icon: Clock, label: "Disponibilité", testid: "contact-availability-indicator", value: "Du lundi au samedi — 9h00 à 19h00" },
+    { icon:Phone, label:"Téléphone", value:"06 68 27 77 76", href:"tel:+33668277776" },
+    { icon:Mail, label:"E-mail", value:"aaronhubert443@gmail.com", href:"mailto:aaronhubert443@gmail.com" },
+    { icon:MapPin, label:"Localisation", value:"Le Havre · Normandie · France à distance" },
+    { icon:Clock3, label:"Disponibilité", value:"Du lundi au samedi · 9h à 19h" },
   ];
 
   return (
-    <section id="contact" data-testid="contact-section" className="bg-white pb-24 pt-8 lg:pb-32">
-      <div className="mx-auto max-w-6xl px-5">
+    <section id="contact" data-testid="contact-section" className="relative overflow-hidden bg-[#070B13] py-24 text-white lg:py-32">
+      <div className="absolute -right-40 top-0 h-[500px] w-[500px] rounded-full bg-blue-600/10 blur-[130px]" />
+      <div className="relative mx-auto max-w-7xl px-5 lg:px-8">
+        <Reveal className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div><Eyebrow light>Contact & premier échange</Eyebrow><h2 className="mt-5 text-4xl font-black leading-[1.02] tracking-[-.055em] sm:text-5xl lg:text-6xl">Une idée à concrétiser ?<br /><span className="bg-gradient-to-r from-cyan-300 to-violet-300 bg-clip-text text-transparent">Parlons-en.</span></h2></div>
+          <p className="max-w-md text-sm leading-[1.9] text-slate-400">Expliquez-moi votre projet en quelques lignes. Nous pourrons clarifier le besoin, les possibilités et les prochaines étapes.</p>
+        </Reveal>
+
         <Reveal>
-          <div className="relative overflow-hidden rounded-[2.5rem] bg-ink text-white shadow-[0_50px_110px_-50px_rgba(14,17,22,0.8)]">
-            <div className="trame-dark absolute inset-0" aria-hidden="true" />
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_45%_at_80%_10%,rgba(37,99,235,0.3),transparent_70%)]" aria-hidden="true" />
-
-            <div className="relative grid gap-14 p-7 sm:p-12 lg:grid-cols-[1fr_0.9fr] lg:p-16">
+          <div className="relative overflow-hidden rounded-[30px] border border-white/10 bg-[#0E1725] shadow-[0_35px_100px_-50px_rgba(0,0,0,.95)]">
+            <div className="trame-dark absolute inset-0 opacity-70" />
+            <div className="relative grid gap-10 p-6 sm:p-9 lg:grid-cols-[.85fr_1.15fr] lg:gap-14 lg:p-12">
               <div>
-                <Eyebrow light>Parlons de votre projet</Eyebrow>
-                <h2 className="mt-5 font-sans text-3xl font-black tracking-[-0.03em] sm:text-4xl lg:text-[3rem] lg:leading-[1.06]">
-                  Un projet en tête ?<br />Discutons-en.
-                </h2>
-                <p className="mt-5 max-w-md text-[16px] leading-relaxed text-white/60">
-                  Expliquez-moi votre besoin en quelques lignes. Je vous réponds avec un avis clair et un
-                  premier chiffrage, sans engagement.
-                </p>
-
-                <div className="mt-10 grid gap-4 sm:grid-cols-2">
-                  {details.map((d) => (
-                    <div key={d.label} className="flex items-start gap-3.5 rounded-2xl border border-white/10 bg-ink-2/70 p-4">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-royal/20 text-royal-pale">
-                        <d.icon className="h-[18px] w-[18px]" strokeWidth={2} />
-                      </span>
-                      <div className="min-w-0">
-                        <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-white/40">{d.label}</p>
-                        {d.href === undefined ? (
-                          <p data-testid={d.testid} className="mt-1 break-words text-[14.5px] font-semibold text-white">
-                            {d.value}
-                          </p>
-                        ) : (
-                          <a
-                            href={d.href}
-                            data-testid={d.testid}
-                            className="mt-1 block break-words text-[14.5px] font-semibold text-white transition-colors hover:text-royal-pale"
-                          >
-                            {d.value}
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                  ))}
+                <div className="relative h-52 overflow-hidden rounded-[22px] border border-white/10 sm:h-64">
+                  <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=88" alt="Infrastructure de serveurs informatiques illuminée" className="h-full w-full object-cover opacity-65" loading="lazy" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1421] via-transparent to-transparent" />
+                  <span className="absolute bottom-4 left-4 rounded-full border border-white/15 bg-black/35 px-3 py-2 font-mono text-[9px] font-bold uppercase tracking-widest text-cyan-200 backdrop-blur">Aaron Web & Services</span>
+                </div>
+                <h3 className="mt-8 text-2xl font-black text-white">Un contact direct.</h3>
+                <p className="mt-3 max-w-md text-sm leading-[1.85] text-slate-400">Vous échangez directement avec la personne qui étudie et réalise votre demande. Pas de plateforme intermédiaire ni de discours compliqué.</p>
+                <div className="mt-7 grid gap-3 sm:grid-cols-2">
+                  {details.map((detail) => <div key={detail.label} className="min-w-0 rounded-2xl border border-white/10 bg-white/[.035] p-4">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-cyan-300/15 bg-cyan-300/10 text-cyan-200"><detail.icon className="h-4 w-4" /></span>
+                    <p className="mt-4 font-mono text-[9px] font-bold uppercase tracking-[.16em] text-slate-500">{detail.label}</p>
+                    {detail.href ? <a href={detail.href} className="mt-1 block break-all text-xs font-bold leading-relaxed text-white hover:text-cyan-200">{detail.value}</a> : <p className="mt-1 text-xs font-bold leading-relaxed text-white">{detail.value}</p>}
+                  </div>)}
                 </div>
               </div>
 
-              <form data-testid="contact-form" onSubmit={submit} className="rounded-3xl border border-white/10 bg-ink-2/60 p-6 backdrop-blur sm:p-8">
+              <form data-testid="contact-form" onSubmit={submit} className="rounded-[24px] border border-white/10 bg-[#121E2E] p-6 sm:p-8">
+                <div className="mb-7 flex items-center justify-between gap-4"><div><p className="text-xl font-black text-white">Décrivez votre besoin</p><p className="mt-1 text-xs text-slate-500">Les champs avec * sont obligatoires.</p></div><span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-cyan-300/10 text-cyan-200"><Send className="h-5 w-5" /></span></div>
                 <div className="grid gap-4 sm:grid-cols-2">
-                  <div>
-                    <label htmlFor="c-name" className={labelCls}>Votre nom *</label>
-                    <input id="c-name" data-testid="contact-form-name" required minLength={2} value={form.name} onChange={set("name")} placeholder="Nom et prénom" className={inputCls} autoComplete="name" />
-                  </div>
-                  <div>
-                    <label htmlFor="c-phone" className={labelCls}>Téléphone</label>
-                    <input id="c-phone" data-testid="contact-form-phone" type="tel" value={form.phone} onChange={set("phone")} placeholder="06 12 34 56 78" className={inputCls} autoComplete="tel" />
-                  </div>
-                  <div className="sm:col-span-2">
-                    <label htmlFor="c-email" className={labelCls}>Votre e-mail *</label>
-                    <input id="c-email" data-testid="contact-form-email" type="email" required value={form.email} onChange={set("email")} placeholder="vous@exemple.fr" className={inputCls} autoComplete="email" />
-                  </div>
-                  <div className="sm:col-span-2">
-                    <label htmlFor="c-service" className={labelCls}>Prestation souhaitée</label>
-                    <select id="c-service" data-testid="contact-form-service-select" value={form.service} onChange={set("service")} className={`${inputCls} appearance-none`}>
-                      <option value="">Choisir une prestation…</option>
-                      {SERVICE_OPTIONS.map((s) => (
-                        <option key={s} value={s} className="bg-ink-2">{s}</option>
-                      ))}
-                    </select>
-                  </div>
-                  <div className="sm:col-span-2">
-                    <label htmlFor="c-message" className={labelCls}>Votre besoin *</label>
-                    <textarea id="c-message" data-testid="contact-form-message" required minLength={5} value={form.message} onChange={set("message")} placeholder="Je souhaite créer un site web pour…" rows={5} className={`${inputCls} resize-y`} />
-                  </div>
+                  <div><label htmlFor="c-name" className={labelClass}>Nom et prénom *</label><input id="c-name" data-testid="contact-form-name" required minLength={2} value={form.name} onChange={set("name")} placeholder="Votre nom" className={inputClass} autoComplete="name" /></div>
+                  <div><label htmlFor="c-phone" className={labelClass}>Téléphone</label><input id="c-phone" data-testid="contact-form-phone" type="tel" value={form.phone} onChange={set("phone")} placeholder="06 12 34 56 78" className={inputClass} autoComplete="tel" /></div>
+                  <div className="sm:col-span-2"><label htmlFor="c-email" className={labelClass}>Adresse e-mail *</label><input id="c-email" data-testid="contact-form-email" type="email" required value={form.email} onChange={set("email")} placeholder="vous@exemple.fr" className={inputClass} autoComplete="email" /></div>
+                  <div className="sm:col-span-2"><label htmlFor="c-service" className={labelClass}>Type de projet</label><select id="c-service" data-testid="contact-form-service-select" value={form.service} onChange={set("service")} className={inputClass}><option value="" className="bg-[#121E2E]">Sélectionner un sujet…</option>{SERVICE_OPTIONS.map((service) => <option key={service} value={service} className="bg-[#121E2E]">{service}</option>)}</select></div>
+                  <div className="sm:col-span-2"><label htmlFor="c-message" className={labelClass}>Votre message *</label><textarea id="c-message" data-testid="contact-form-message" required minLength={5} value={form.message} onChange={set("message")} placeholder="Expliquez votre idée, votre besoin ou le problème rencontré…" rows={6} className={inputClass + " resize-y"} /></div>
                 </div>
-                <button
-                  data-testid="contact-form-submit-button"
-                  type="submit"
-                  className="group mt-6 inline-flex w-full items-center justify-center gap-3 rounded-full bg-royal px-7 py-4 text-[15px] font-bold text-white transition-all hover:bg-royal-deep disabled:cursor-not-allowed disabled:opacity-60"
-                >
-                  Préparer mon e-mail
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </button>
-                <p className="mt-4 text-center text-[12px] text-white/40">
-                  Votre messagerie s'ouvrira avec le message prérempli. Vous pourrez le relire avant l'envoi.
-                </p>
+                <button data-testid="contact-form-submit-button" type="submit" className="group mt-6 flex w-full items-center justify-between rounded-full bg-cyan-300 px-6 py-4 text-sm font-black text-[#06111B] transition hover:-translate-y-0.5 hover:bg-white"><span>Préparer mon message</span><ArrowUpRight className="h-5 w-5 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" /></button>
+                <p className="mt-4 text-center text-[10px] leading-relaxed text-slate-500">Votre logiciel de messagerie s'ouvrira avec le message prérempli. Vous pourrez le relire avant l'envoi.</p>
               </form>
             </div>
           </div>

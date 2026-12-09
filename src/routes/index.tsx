@@ -3,17 +3,17 @@ import { Toaster } from "@/components/ui/sonner";
 import Navbar from "@/components/site/Navbar";
 import Hero from "@/components/site/Hero";
 import Marquee from "@/components/site/Marquee";
-import Services from "@/components/site/Services";
 import Approach from "@/components/site/Approach";
-import Tarifs from "@/components/site/Tarifs";
+import Services from "@/components/site/Services";
 import Realisations from "@/components/site/Realisations";
+import Tarifs from "@/components/site/Tarifs";
 import Faq from "@/components/site/Faq";
 import Contact from "@/components/site/Contact";
 import Footer from "@/components/site/Footer";
 import SmoothScroll from "@/components/site/SmoothScroll";
 
-const TITLE = "Aaron Web & Services — Sites web & assistance au Havre";
-const DESC = "Création de sites web, refonte, maintenance et assistance informatique à distance, depuis Le Havre.";
+const TITLE = "Aaron Web & Services — Création web & solutions numériques";
+const DESC = "Création de sites web, interfaces numériques, refonte et assistance informatique par Aaron, créateur autodidacte au Havre. Projets étudiés sur mesure, partout en France à distance.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -23,6 +23,7 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESC },
       { property: "og:type", content: "website" },
+      { name: "theme-color", content: "#070B13" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
@@ -31,16 +32,16 @@ export const Route = createFileRoute("/")({
 
 function Index(): React.ReactNode {
   return (
-    <div className="min-h-screen bg-paper font-sans text-ink">
+    <div className="dark min-h-screen overflow-hidden bg-[#070B13] font-sans text-slate-100">
       <SmoothScroll />
       <Navbar />
       <main>
         <Hero />
         <Marquee />
-        <Services />
         <Approach />
-        <Tarifs />
+        <Services />
         <Realisations />
+        <Tarifs />
         <Faq />
         <Contact />
       </main>
