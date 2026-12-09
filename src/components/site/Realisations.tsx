@@ -6,7 +6,7 @@ const PROJECTS = [
     title: "Atelier Perret & Matières",
     category: "Architecture & design d'espace",
     tags: ["Brutalisme minimaliste", "Portfolio", "Animations"],
-    scope: "Direction artistique, typographie monumentale et galerie immersive d'œuvres architecturales.",
+    scope: "Concept de portfolio : direction artistique, typographie monumentale et galerie immersive d'œuvres architecturales.",
     image: "https://images.pexels.com/photos/28552944/pexels-photo-28552944.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
     alt: "Architecture moderne en béton, héritage d'Auguste Perret",
   },
@@ -15,16 +15,16 @@ const PROJECTS = [
     title: "Normandie Nautic Services",
     category: "Services maritimes & maintenance",
     tags: ["Plateforme métier", "Réservation à distance", "Thème bleu"],
-    scope: "Refonte ergonomique, module de demande de devis dynamique et tunnel de contact optimisé.",
-    image: "https://images.unsplash.com/photo-1706101299176-292d8c5e470e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODF8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMGRpZ2l0YWwlMjAzZCUyMHNwaGVyZSUyMGJsdWUlMjBsaXF1aWQlMjBnbGFzc3xlbnwwfHx8fDE3OTYyMTQ4MzJ8MA&ixlib=rb-4.1.0&q=85",
+    scope: "Concept de site pour une activité maritime : parcours de demande de devis, réservation à distance et tunnel de contact optimisé.",
+    image: "https://images.unsplash.com/photo-1706101299176-292d8c5e470e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODF8MHwxfHNlYXJjaHwyfHxhYnN0cmFjdCUyMGRpZ2l0YWwlMjAzRCUyMHNwaGVyZSUyMGJsdWUlMjBsaXF1aWQlMjBnbGFzc3xlbnwwfHx8fDE3OTYyMTQ4MzJ8MA&ixlib=rb-4.1.0&q=85",
     alt: "Sphère de verre bleue translucide aux reflets lumineux",
   },
   {
     id: "studio-lumina",
     title: "Studio Lumina Tech",
     category: "SaaS & outils collaboratifs",
-    tags: ["High performance", "Interface sombre", "Micro-interactions"],
-    scope: "Landing page de produit logiciel avec visualisations interactives et temps de chargement inférieur à 0,6 s.",
+    tags: ["Performance", "Interface sombre", "Micro-interactions"],
+    scope: "Concept de landing page pour un produit logiciel, avec visualisations interactives et micro-interactions.",
     image: "https://images.unsplash.com/photo-1487017159836-4e23ece2e4cf?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2Mzl8MHwxfHNlYXJjaHw0fHxtaW5pbWFsJTIwZGVzayUyMHdvcmtzcGFjZSUyMGxhcHRvcCUyMGRlc2lnbmVyfGVufDB8fHx8MTc5NjIxNDgzOHww&ixlib=rb-4.1.0&q=85",
     alt: "Bureau minimaliste avec ordinateur portable de designer",
   },
@@ -35,12 +35,12 @@ export default function Realisations(): React.ReactNode {
     <section id="realisations" data-testid="realisations-section" className="border-t border-fogline bg-fog py-24 lg:py-32">
       <div className="mx-auto max-w-6xl px-5">
         <Reveal className="max-w-2xl">
-          <Eyebrow>Réalisations</Eyebrow>
+          <Eyebrow>Portfolio — concepts de démonstration</Eyebrow>
           <h2 className="mt-5 font-sans text-3xl font-black tracking-[-0.03em] text-ink sm:text-4xl lg:text-[3rem] lg:leading-[1.06]">
-            Le niveau de finition,<br />en images.
+            Des pistes créatives,<br />du design au digital.
           </h2>
           <p className="mt-5 text-lg text-body">
-            Trois études de référence qui donnent le ton. Vos projets prendront leur place ici.
+            Ces exemples sont des concepts de démonstration, et non des réalisations de clients. Ils illustrent différentes directions possibles pour votre projet.
           </p>
         </Reveal>
 
@@ -56,7 +56,7 @@ export default function Realisations(): React.ReactNode {
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                   <span className="absolute left-4 top-4 rounded-full bg-ink/85 px-3 py-1.5 font-mono text-[9.5px] font-semibold uppercase tracking-[0.18em] text-white backdrop-blur">
-                    Concept & étude de référence
+                    Concept de démonstration
                   </span>
                 </div>
                 <div className="flex flex-1 flex-col p-6">
