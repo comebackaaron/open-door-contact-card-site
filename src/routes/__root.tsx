@@ -75,20 +75,16 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Aaron Web & Services — Services numériques au Havre" },
-      { name: "description", content: "Sites web, refonte, maintenance et assistance à distance depuis Le Havre." },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Aaron Web & Services — Services numériques au Havre" },
-      { property: "og:description", content: "Sites web, refonte, maintenance et assistance à distance depuis Le Havre." },
+      { title: "Aaron Web & Services — Création web et assistance au Havre" },
+      { name: "description", content: "Création de sites web, refonte, maintenance et assistance informatique à distance. Basé au Havre, intervention partout en France." },
+      { name: "author", content: "Aaron Web & Services" },
+      { property: "og:title", content: "Aaron Web & Services — Création web et assistance au Havre" },
+      { property: "og:description", content: "Création de sites web, refonte, maintenance et assistance informatique à distance depuis Le Havre." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
@@ -108,7 +104,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="fr">
       <head>
         <HeadContent />
       </head>
