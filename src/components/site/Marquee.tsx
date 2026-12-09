@@ -1,9 +1,3 @@
-const ITEMS = ["Création de sites web", "Refonte & modernisation", "Maintenance & sécurité", "Assistance à distance", "Solutions sur-mesure", "Le Havre → France entière"];
-
-function row(clone: boolean): React.ReactNode {
-  return <div aria-hidden={clone} className="flex shrink-0 items-center">{ITEMS.map((item, i) => <span key={item + i} className="flex items-center gap-7 pr-7 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-white/75 sm:text-xs">{item}<span className="flex h-7 w-7 items-center justify-center rounded-full border border-white/15 text-royal-pale">✳</span></span>)}</div>;
-}
-
-export default function Marquee(): React.ReactNode {
-  return <div data-testid="services-editorial-marquee" className="relative z-10 overflow-hidden border-y border-white/10 bg-[#10141D] py-5"><div className="flex w-max animate-marquee">{row(false)}{row(true)}</div></div>;
-}
+const ITEMS = ["Développement web", "HTML · CSS · JavaScript", "Interfaces responsive", "Outils numériques", "Maintenance & dépannage", "Apprendre · Tester · Construire", "Le Havre → France entière"];
+function row(clone:boolean):React.ReactNode{return <div aria-hidden={clone} className="flex shrink-0 items-center">{ITEMS.map((item,i)=><span key={item+i} className="flex items-center gap-7 pr-7 font-mono text-[10px] font-bold uppercase tracking-[.18em] text-white/85 sm:text-xs">{item}<span className="h-2 w-2 rotate-45 bg-cyan-300 shadow-[0_0_16px_rgba(103,232,249,.8)]"/></span>)}</div>}
+export default function Marquee():React.ReactNode{return <div data-testid="services-editorial-marquee" className="relative z-10 overflow-hidden border-y border-white/10 bg-gradient-to-r from-blue-700 via-indigo-700 to-violet-700 py-5"><div className="flex w-max animate-marquee">{row(false)}{row(true)}</div></div>}
