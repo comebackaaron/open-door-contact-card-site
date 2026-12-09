@@ -17,3 +17,4 @@ export default function Footer(): React.ReactNode {
     <div aria-hidden="true" className="pointer-events-none mt-12 select-none overflow-hidden"><p className="whitespace-nowrap text-center font-serif text-[8vw] font-semibold leading-none tracking-[.24em] text-white/[.035]">AARON WEB & SERVICES</p></div>
   </footer>;
 }
+
