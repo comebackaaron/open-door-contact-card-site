@@ -124,11 +124,11 @@ export default function Contact(): React.ReactNode {
                   type="submit"
                   className="group mt-6 inline-flex w-full items-center justify-center gap-3 rounded-full bg-royal px-7 py-4 text-[15px] font-bold text-white transition-all hover:bg-royal-deep disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  Envoyer ma demande
+                  Préparer mon e-mail
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </button>
                 <p className="mt-4 text-center text-[12px] text-white/40">
-                  Réponse sous 24 h garantie — vos coordonnées ne sont jamais partagées.
+                  Votre messagerie s'ouvrira avec le message prérempli. Vous pourrez le relire avant l'envoi.
                 </p>
               </form>
             </div>
