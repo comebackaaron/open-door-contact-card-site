@@ -12,7 +12,41 @@ import Contact from "@/components/site/Contact";
 import Footer from "@/components/site/Footer";
 import SmoothScroll from "@/components/site/SmoothScroll";
 
-const TITLE = "Aaron Web & Services — Création web & assistance informatique";
-const DESC = "Créateur web autodidacte au Havre : création de sites web, refonte, intégration, maintenance et assistance informatique à distance partout en France.";
-export const Route = createFileRoute("/")({head:()=>({meta:[{title:TITLE},{name:"description",content:DESC},{property:"og:title",content:TITLE},{property:"og:description",content:DESC},{property:"og:type",content:"website"},{name:"twitter:card",content:"summary_large_image"}]}),component:Index});
-function Index():React.ReactNode{return <div className="min-h-screen bg-white font-sans text-slate-900"><SmoothScroll/><Navbar/><main><Hero/><Marquee/><Approach/><Services/><Realisations/><Tarifs/><Faq/><Contact/></main><Footer/><Toaster position="bottom-right" richColors/></div>}
+const TITLE = "Aaron Web & Services — Création web & solutions numériques";
+const DESC = "Création de sites web, interfaces numériques, refonte et assistance informatique par Aaron, créateur autodidacte au Havre. Projets étudiés sur mesure, partout en France à distance.";
+
+export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESC },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESC },
+      { property: "og:type", content: "website" },
+      { name: "theme-color", content: "#070B13" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: Index,
+});
+
+function Index(): React.ReactNode {
+  return (
+    <div className="dark min-h-screen overflow-hidden bg-[#070B13] font-sans text-slate-100">
+      <SmoothScroll />
+      <Navbar />
+      <main>
+        <Hero />
+        <Marquee />
+        <Approach />
+        <Services />
+        <Realisations />
+        <Tarifs />
+        <Faq />
+        <Contact />
+      </main>
+      <Footer />
+      <Toaster position="bottom-right" richColors />
+    </div>
+  );
+}

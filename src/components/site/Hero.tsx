@@ -1,221 +1,83 @@
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { Check, Clock } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowDown, ArrowUpRight, Braces, Check, Code2, Cpu, Globe2, MonitorSmartphone, ShieldCheck, Terminal } from "lucide-react";
 import { EASE, Eyebrow } from "./primitives";
 
-const NODES = [
-  { id: "site", cls: "right-[5%] top-[2%]", dot: "bg-royal", title: "SITE VITRINE", sub: "Design sur-mesure" },
-  { id: "refonte", cls: "left-[26%] top-[20%]", dot: "bg-ink", title: "REFONTE", sub: "Version modernisée" },
-  { id: "seo", cls: "left-0 top-[40%]", dot: "bg-royal", title: "SEO LOCAL", sub: "✓ Visible sur Google", blue: true },
-  { id: "maintenance", cls: "right-0 top-[46%] opacity-60", dot: "bg-mist", title: "MAINTENANCE", sub: "Suivi & sécurité" },
-  { id: "assistance", cls: "left-[4%] bottom-[16%]", dot: "bg-ink", title: "ASSISTANCE", sub: "À distance, 6 j/7" },
-];
-
-const PATHS = [
-  "M470 60 C390 75 330 95 300 130",
-  "M255 165 C195 190 145 210 110 245",
-  "M310 195 C360 225 420 250 480 270",
-  "M105 290 C110 335 130 380 165 415",
-  "M225 450 C265 470 295 485 335 505",
-  "M420 505 C470 495 510 465 545 435",
-];
-
-function Node({ n, i }: { n: (typeof NODES)[number]; i: number }): React.ReactNode {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 22, scale: 0.95 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{ duration: 0.7, delay: 0.55 + i * 0.14, ease: EASE }}
-      className={`absolute z-10 ${n.cls}`}
-    >
-      <div className="floaty" style={{ animationDelay: `${i * 0.55}s` }}>
-        <div className="min-w-[130px] rounded-2xl border border-fogline bg-white/95 px-4 py-3 shadow-[0_18px_40px_-16px_rgba(14,17,22,0.18)] sm:min-w-[150px]">
-          <p className="flex items-center gap-2 text-[11px] font-extrabold tracking-[0.04em] text-ink sm:text-[12.5px]">
-            <span className={`h-2 w-2 shrink-0 rounded-full ${n.dot}`} />
-            {n.title}
-          </p>
-          <p className={`mt-1.5 pl-4 text-[11.5px] leading-snug sm:text-[13px] ${n.blue === true ? "font-semibold text-royal" : "text-mist"}`}>{n.sub}</p>
-        </div>
-      </div>
-    </motion.div>
-  );
-}
+const STACK = ["HTML", "CSS", "JavaScript", "React", "TypeScript"];
 
 export default function Hero(): React.ReactNode {
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const sx = useSpring(mx, { stiffness: 50, damping: 16 });
-  const sy = useSpring(my, { stiffness: 50, damping: 16 });
-  const dx = useTransform(sx, (v) => v * 12);
-  const dy = useTransform(sy, (v) => v * 12);
-
-  const onMove = (e: React.MouseEvent<HTMLElement>): void => {
-    const r = e.currentTarget.getBoundingClientRect();
-    mx.set(((e.clientX - r.left) / r.width - 0.5) * 2);
-    my.set(((e.clientY - r.top) / r.height - 0.5) * 2);
-  };
-
-  const lines = [
-    <>Le digital,</>,
-    <>
-      en toute <span className="text-royal">simplicité</span>
-    </>,
-  ];
-
   return (
-    <section id="accueil" data-testid="hero-section" onMouseMove={onMove} className="relative overflow-hidden bg-fog pb-20 pt-32 lg:pb-24 lg:pt-40">
-      <div className="trame absolute inset-0" aria-hidden="true" />
-      <div className="absolute inset-0 bg-[radial-gradient(65%_55%_at_70%_20%,rgba(37,99,235,0.08),transparent_70%)]" aria-hidden="true" />
+    <section id="accueil" data-testid="hero-section" className="relative isolate overflow-hidden bg-[#070B13] pb-20 pt-32 text-white lg:pb-28 lg:pt-40">
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_16%_22%,rgba(0,200,255,.13),transparent_35%),radial-gradient(ellipse_at_85%_34%,rgba(111,75,255,.18),transparent_38%)]" />
+      <div className="trame-dark absolute inset-0 opacity-80" />
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/40 to-transparent" />
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 lg:grid-cols-[0.92fr_1.08fr]">
-        <div>
-          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: EASE }}>
-            <Eyebrow>Services numériques à distance</Eyebrow>
-          </motion.div>
-
-          <h1
-            data-testid="hero-headline-reveal"
-            className="mt-6 font-sans text-[clamp(2.5rem,6vw,4.6rem)] font-black leading-[1.02] tracking-[-0.035em] text-ink"
-          >
-            {lines.map((l, i) => (
-              <span key={i} className="block overflow-hidden pb-0.5">
-                <motion.span
-                  className="block will-change-transform"
-                  initial={{ y: "112%" }}
-                  animate={{ y: 0 }}
-                  transition={{ duration: 0.9, delay: 0.15 + i * 0.12, ease: EASE }}
-                >
-                  {l}
-                </motion.span>
-              </span>
-            ))}
+      <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 lg:grid-cols-[1.02fr_.98fr] lg:px-8">
+        <motion.div initial={{ opacity: 0, y: 25 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .8, ease: EASE }}>
+          <Eyebrow light>Création web · Numérique · Assistance</Eyebrow>
+          <div className="mt-8 flex items-center gap-3">
+            <span className="h-px w-9 bg-cyan-300" />
+            <span className="font-mono text-[10px] font-bold uppercase tracking-[.23em] text-cyan-200">Indépendant · Autodidacte · Le Havre</span>
+          </div>
+          <h1 data-testid="hero-headline-reveal" className="mt-6 max-w-3xl text-[clamp(3.1rem,6.5vw,6.3rem)] font-black leading-[.94] tracking-[-.075em]">
+            Le numérique,<br />
+            <span className="bg-gradient-to-r from-cyan-300 via-blue-400 to-violet-400 bg-clip-text text-transparent">construit avec</span><br />
+            intention.
           </h1>
-
-          <motion.p
-            data-testid="hero-subtitle"
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6, ease: EASE }}
-            className="mt-6 max-w-lg text-[17px] leading-relaxed text-body"
-          >
-            Création de sites web, refonte, maintenance et assistance informatique à distance.
-            Basé au Havre, je donne vie à vos projets numériques avec une approche claire et soignée.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.72, ease: EASE }}
-            className="mt-8 flex flex-wrap items-center gap-3.5"
-          >
-            <a
-              data-testid="hero-cta-start-project"
-              href="#contact"
-              className="inline-flex items-center gap-2.5 rounded-full bg-ink px-7 py-4 text-[15px] font-bold text-white shadow-[0_18px_35px_-14px_rgba(14,17,22,0.55)] transition-all hover:-translate-y-0.5 hover:bg-royal"
-            >
-              Discutons de mon projet <span aria-hidden="true">→</span>
+          <p data-testid="hero-subtitle" className="mt-8 max-w-xl text-lg leading-[1.85] text-slate-300">
+            Je conçois des sites web et des expériences numériques modernes. Je travaille seul, de la première idée au dernier ajustement, avec une approche autodidacte, curieuse et transparente.
+          </p>
+          <p className="mt-4 max-w-lg text-sm leading-[1.85] text-slate-400">
+            Présentation d'activité, refonte, outils web ou aide informatique : on part de votre besoin réel pour imaginer une solution adaptée.
+          </p>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <a data-testid="hero-cta-start-project" href="#contact" className="group inline-flex items-center gap-3 rounded-full bg-cyan-300 px-7 py-4 text-sm font-black text-[#06111B] shadow-[0_12px_42px_-14px_rgba(34,211,238,.65)] transition hover:-translate-y-1 hover:bg-white">
+              Parler de mon projet <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
             </a>
-            <a
-              data-testid="hero-cta-explore-services"
-              href="#services"
-              className="inline-flex items-center gap-2.5 rounded-full border border-fogline bg-white px-7 py-4 text-[15px] font-bold text-ink transition-all hover:-translate-y-0.5 hover:border-royal/50"
-            >
-              Découvrir mes services
+            <a data-testid="hero-cta-explore-services" href="#services" className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[.04] px-7 py-4 text-sm font-bold text-white transition hover:border-cyan-300/50 hover:bg-white/[.08]">
+              Explorer les services <ArrowDown className="h-4 w-4 text-cyan-300" />
             </a>
-          </motion.div>
+          </div>
+          <div className="mt-11 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/10 pt-7">
+            <span className="font-mono text-[9px] font-bold uppercase tracking-[.2em] text-slate-500">Technologies & outils</span>
+            {STACK.map((item) => <span key={item} className="font-mono text-xs font-semibold text-slate-300">{item}</span>)}
+          </div>
+        </motion.div>
 
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.9 }}
-            className="mt-7 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-mist"
-          >
-            Réponse sous 24 h · Du lundi au samedi · Le Havre & France entière
-          </motion.p>
-        </div>
-
-        <motion.div
-          data-testid="hero-interactive-orb"
-          style={{ x: dx, y: dy }}
-          className="relative h-[520px] sm:h-[560px]"
-          aria-label="Schéma de vos outils numériques connectés"
-        >
-          <svg className="absolute inset-0 h-full w-full" viewBox="0 0 600 560" fill="none" aria-hidden="true">
-            {PATHS.map((d, i) => (
-              <motion.path
-                key={i}
-                d={d}
-                stroke="#8FA6E8"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                initial={{ pathLength: 0 }}
-                animate={{ pathLength: 1 }}
-                transition={{ duration: 1.1, delay: 0.9 + i * 0.16, ease: "easeInOut" }}
-              />
-            ))}
-          </svg>
-
-          {NODES.map((n, i) => (
-            <Node key={n.id} n={n} i={i} />
-          ))}
-
-          <motion.div
-            initial={{ opacity: 0, y: 22, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.7, delay: 1.35, ease: EASE }}
-            className="absolute bottom-[1%] left-[36%] z-10"
-          >
-            <div className="floaty" style={{ animationDelay: "1.6s" }}>
-              <div className="min-w-[130px] rounded-2xl border border-fogline bg-white/95 px-4 py-3 shadow-[0_18px_40px_-16px_rgba(14,17,22,0.18)]">
-                <p className="flex items-center gap-2 text-[11px] font-extrabold tracking-[0.04em] text-ink sm:text-[12.5px]">
-                  <span className="h-2 w-2 shrink-0 rounded-full bg-royal" />
-                  PERFORMANCE
-                </p>
-                <div className="mt-2 flex items-end gap-1.5 pl-4" aria-hidden="true">
-                  {[14, 22, 10, 18].map((h, k) => (
-                    <span key={k} className="w-2.5 rounded-full bg-royal" style={{ height: `${h}px`, opacity: k === 1 ? 1 : 0.45 }} />
-                  ))}
-                </div>
+        <motion.div initial={{ opacity: 0, y: 25, scale: .98 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: .9, delay: .12, ease: EASE }} className="relative mx-auto w-full max-w-[610px]">
+          <div className="absolute -inset-8 rounded-[3rem] bg-gradient-to-br from-cyan-400/15 via-blue-600/10 to-violet-600/20 blur-3xl" />
+          <div className="relative overflow-hidden rounded-[30px] border border-white/15 bg-[#111A29] p-2 shadow-[0_40px_120px_-45px_rgba(0,0,0,.95)]">
+            <div className="relative h-[330px] overflow-hidden rounded-[23px] sm:h-[390px]">
+              <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1400&q=88" alt="Poste de travail informatique avec ordinateur et code" className="h-full w-full object-cover opacity-80" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#08111C] via-[#08111C]/15 to-[#08111C]/10" />
+              <div className="absolute left-5 top-5 flex items-center gap-2 rounded-full border border-white/20 bg-black/45 px-3 py-2 backdrop-blur-md">
+                <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,.9)]" />
+                <span className="font-mono text-[9px] font-bold uppercase tracking-[.17em] text-white">Atelier numérique</span>
+              </div>
+              <div className="absolute bottom-5 left-5 right-5">
+                <p className="font-mono text-[9px] font-bold uppercase tracking-[.2em] text-cyan-200">De l'idée à l'interface</p>
+                <p className="mt-2 max-w-sm text-2xl font-black leading-tight text-white sm:text-3xl">Imaginer. Développer. Améliorer.</p>
               </div>
             </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 22, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.7, delay: 1.5, ease: EASE }}
-            className="absolute bottom-[6%] right-[3%] z-10"
-          >
-            <div className="floaty" style={{ animationDelay: "2.1s" }}>
-              <div className="min-w-[150px] rounded-[22px] bg-ink p-5 text-white shadow-[0_25px_50px_-18px_rgba(14,17,22,0.6)] sm:min-w-[170px]">
-                <p className="flex items-center gap-2 text-[11px] font-extrabold tracking-[0.04em] sm:text-[12.5px]">
-                  <span className="h-2 w-2 shrink-0 rounded-full bg-royal" />
-                  <Clock className="h-3.5 w-3.5 text-royal-pale" />
-                </p>
-                <p className="mt-1.5 text-3xl font-black tracking-tight sm:text-4xl">&lt;&nbsp;24&nbsp;h</p>
-                <p className="mt-0.5 text-[12.5px] leading-snug text-white/75">Délai de réponse</p>
-                <p className="mt-2 font-mono text-[8.5px] uppercase tracking-[0.22em] text-white/40">Le Havre & France entière</p>
-              </div>
+            <div className="grid gap-2 p-2 sm:grid-cols-3">
+              <div className="rounded-2xl border border-white/10 bg-[#0A1220] p-4"><Code2 className="h-5 w-5 text-cyan-300" /><p className="mt-3 text-xs font-bold text-white">Développement</p><p className="mt-1 text-[10px] text-slate-500">Interfaces & sites web</p></div>
+              <div className="rounded-2xl border border-white/10 bg-[#0A1220] p-4"><Cpu className="h-5 w-5 text-violet-300" /><p className="mt-3 text-xs font-bold text-white">Technologie</p><p className="mt-1 text-[10px] text-slate-500">Outils & solutions utiles</p></div>
+              <div className="rounded-2xl border border-white/10 bg-[#0A1220] p-4"><ShieldCheck className="h-5 w-5 text-emerald-300" /><p className="mt-3 text-xs font-bold text-white">Accompagnement</p><p className="mt-1 text-[10px] text-slate-500">Explications & suivi</p></div>
             </div>
-          </motion.div>
+          </div>
+          <div className="absolute -left-4 top-[29%] hidden rounded-2xl border border-cyan-300/20 bg-[#0B1725]/95 p-4 shadow-xl backdrop-blur sm:block sm:-left-10">
+            <div className="flex items-center gap-2"><Terminal className="h-4 w-4 text-cyan-300" /><span className="font-mono text-[9px] font-bold uppercase tracking-widest text-slate-400">workflow.ts</span></div>
+            <p className="mt-2 font-mono text-[11px] text-cyan-200">build(<span className="text-violet-300">idea</span>)</p>
+            <p className="mt-1 font-mono text-[10px] text-slate-500">→ solution personnalisée</p>
+          </div>
+          <div className="absolute -right-3 -top-5 flex h-14 w-14 items-center justify-center rounded-2xl border border-violet-300/20 bg-violet-500/15 text-violet-200 shadow-xl sm:-right-6"><Braces className="h-6 w-6" /></div>
         </motion.div>
       </div>
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.9, delay: 1.1 }}
-        className="relative mx-auto mt-4 flex max-w-6xl flex-wrap items-center gap-x-8 gap-y-2 px-5"
-      >
-        <span data-testid="hero-trust-badge" className="flex items-center gap-2 text-[12.5px] font-semibold text-body">
-          <Check className="h-3.5 w-3.5 text-royal" strokeWidth={3} /> Devis gratuit sous 24 h
-        </span>
-        <span className="flex items-center gap-2 text-[12.5px] font-semibold text-body">
-          <Check className="h-3.5 w-3.5 text-royal" strokeWidth={3} /> Sans jargon technique
-        </span>
-        <span className="flex items-center gap-2 text-[12.5px] font-semibold text-body">
-          <Check className="h-3.5 w-3.5 text-royal" strokeWidth={3} /> Vous êtes 100 % propriétaire
-        </span>
-      </motion.div>
+      <div className="relative mx-auto mt-20 grid max-w-7xl gap-3 px-5 sm:grid-cols-3 lg:px-8">
+        <div className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[.035] p-5"><MonitorSmartphone className="h-6 w-6 text-cyan-300" /><div><p className="text-sm font-extrabold text-white">Pensé pour tous les écrans</p><p className="mt-1 text-xs text-slate-500">Ordinateur, tablette & mobile</p></div></div>
+        <div className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[.035] p-5"><Globe2 className="h-6 w-6 text-violet-300" /><div><p className="text-sm font-extrabold text-white">Basé au Havre</p><p className="mt-1 text-xs text-slate-500">Échanges à distance partout en France</p></div></div>
+        <div className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[.035] p-5"><Check className="h-6 w-6 text-emerald-300" /><div><p className="text-sm font-extrabold text-white">Un interlocuteur unique</p><p className="mt-1 text-xs text-slate-500">Du premier échange aux finitions</p></div></div>
+      </div>
     </section>
   );
 }
